@@ -27,7 +27,7 @@ class _BeerRealHomePageState extends State<BeerRealHomePage> {
   }
 }
 
-void _openCamera(context, widget) {
+void _openCamera(BuildContext context, BeerRealHomePage widget) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (context) => PhotoViewmodel(camera: widget.camera),
