@@ -18,7 +18,6 @@ class _BeerRealHomePageState extends State<BeerRealHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Beer Real')),
-      body: Center(child: Text('Post your beer!')),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _openCamera(context, widget),
         child: Icon(Icons.camera_alt_outlined),

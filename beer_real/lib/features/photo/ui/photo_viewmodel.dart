@@ -34,7 +34,7 @@ class PhotoViewmodelState extends State<PhotoViewmodel> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Show us the beer')),
+      appBar: AppBar(title: const Text('Show us the beer!')),
       body: FutureBuilder<void>(
         future: _initializeControllerFuture,
         builder: (context, snapshot) {
@@ -77,7 +77,7 @@ class DisplayPhotoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Your beer')),
+      appBar: AppBar(title: const Text('That\'s a nice beer!')),
       body: Image.file(File(photoPath)),
     );
   }
