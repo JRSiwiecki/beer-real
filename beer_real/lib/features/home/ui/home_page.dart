@@ -5,6 +5,13 @@ class BeerRealHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Beer Real')),
+      body: Center(child: Text('Post your beer!')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: null,
+        child: Icon(Icons.camera_alt_outlined),
+      ),
+    );
   }
 }
