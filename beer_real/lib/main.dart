@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  // Ensure that plugin services are initialized so that `availableCameras()`
+  // can be called before `runApp()`
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const MyApp());
 }
 
