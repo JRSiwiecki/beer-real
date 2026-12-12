@@ -21,8 +21,8 @@ class _LoginPageState extends State<LoginPage> {
   bool _redirecting = false;
   late final TextEditingController _emailController = TextEditingController();
   late final StreamSubscription<AuthState> _authStateSubscription;
-  late final CameraDescription camera;
 
+  late final CameraDescription camera;
   final supabase = Supabase.instance.client;
 
   Future<void> _signIn() async {
@@ -60,6 +60,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
+    camera = widget.camera;
     _authStateSubscription = supabase.auth.onAuthStateChange.listen(
       (data) {
         if (_redirecting) return;

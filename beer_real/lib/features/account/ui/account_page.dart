@@ -20,7 +20,7 @@ class _AccountPageState extends State<AccountPage> {
 
   final supabase = Supabase.instance.client;
 
-  late final CameraDescription camera;
+  late CameraDescription camera;
 
   String? _avatarUrl;
   var _loading = true;
@@ -111,6 +111,7 @@ class _AccountPageState extends State<AccountPage> {
   @override
   void initState() {
     super.initState();
+    camera = widget.camera;
     _getProfile();
   }
 
