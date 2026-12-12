@@ -1,6 +1,6 @@
 import 'package:beer_real/ui/core/home/widgets/home_page.dart';
 import 'package:beer_real/ui/core/account/widgets/login_page.dart';
-import 'package:beer_real/ui/snackbar.dart';
+import 'package:beer_real/ui/core/ui/snackbar.dart';
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
