@@ -32,7 +32,7 @@ class BeerRealApp extends StatelessWidget {
     return MaterialApp(
       title: 'Beer Real',
       theme: ThemeData.dark(),
-      home: LoginPage(),
+      home: LoginPage(camera: camera),
     );
   }
 }

@@ -1,10 +1,14 @@
+import 'package:beer_real/features/home/ui/home_page.dart';
 import 'package:beer_real/features/login/ui/login_page.dart';
 import 'package:beer_real/shared/utils/snackbar.dart';
+import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AccountPage extends StatefulWidget {
-  const AccountPage({super.key});
+  const AccountPage({super.key, required this.camera});
+
+  final CameraDescription camera;
 
   @override
   State<AccountPage> createState() => _AccountPageState();
@@ -15,6 +19,8 @@ class _AccountPageState extends State<AccountPage> {
   final _websiteController = TextEditingController();
 
   final supabase = Supabase.instance.client;
+
+  late final CameraDescription camera;
 
   String? _avatarUrl;
   var _loading = true;
@@ -95,9 +101,9 @@ class _AccountPageState extends State<AccountPage> {
       }
     } finally {
       if (mounted) {
-        Navigator.of(
-          context,
-        ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginPage()));
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => LoginPage(camera: camera)),
+        );
       }
     }
   }
@@ -133,7 +139,7 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: 18),
           ElevatedButton(
-            onPressed: _loading ? null : context._goHome,
+            onPressed: () => context._goHome(camera),
             child: Text('Home'),
           ),
           const SizedBox(height: 18),
@@ -150,9 +156,9 @@ class _AccountPageState extends State<AccountPage> {
 }
 
 extension ContextExtension on BuildContext {
-  void _goHome() {
+  void _goHome(CameraDescription camera) {
     Navigator.of(this).pushReplacement(
-      MaterialPageRoute(builder: (context) => const AccountPage()),
+      MaterialPageRoute(builder: (context) => BeerRealHomePage(camera: camera)),
     );
   }
 }

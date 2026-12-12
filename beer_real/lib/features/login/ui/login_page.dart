@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:beer_real/features/account/ui/account_page.dart';
 import 'package:beer_real/shared/utils/snackbar.dart';
+import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, required this.camera});
+
+  final CameraDescription camera;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -18,6 +21,7 @@ class _LoginPageState extends State<LoginPage> {
   bool _redirecting = false;
   late final TextEditingController _emailController = TextEditingController();
   late final StreamSubscription<AuthState> _authStateSubscription;
+  late final CameraDescription camera;
 
   final supabase = Supabase.instance.client;
 
@@ -64,7 +68,9 @@ class _LoginPageState extends State<LoginPage> {
         if (session != null) {
           _redirecting = true;
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => const AccountPage()),
+            MaterialPageRoute(
+              builder: (context) => AccountPage(camera: camera),
+            ),
           );
         }
       },
