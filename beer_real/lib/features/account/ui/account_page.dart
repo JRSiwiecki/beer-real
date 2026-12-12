@@ -133,6 +133,11 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: 18),
           ElevatedButton(
+            onPressed: _loading ? null : context._goHome,
+            child: Text('Home'),
+          ),
+          const SizedBox(height: 18),
+          ElevatedButton(
             onPressed: _loading ? null : _updateProfile,
             child: Text(_loading ? 'Saving...' : 'Update'),
           ),
@@ -140,6 +145,14 @@ class _AccountPageState extends State<AccountPage> {
           TextButton(onPressed: _signOut, child: const Text('Sign Out')),
         ],
       ),
+    );
+  }
+}
+
+extension ContextExtension on BuildContext {
+  void _goHome() {
+    Navigator.of(this).pushReplacement(
+      MaterialPageRoute(builder: (context) => const AccountPage()),
     );
   }
 }
