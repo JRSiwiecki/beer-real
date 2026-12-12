@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:beer_real/features/account/ui/account_page.dart';
+import 'package:beer_real/shared/utils/snackbar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -30,15 +31,15 @@ class _LoginPageState extends State<LoginPage> {
             : 'io.supabase.flutterquickstart://login-callback/',
       );
       if (mounted) {
-        context.showSnackBar('Check your email for a login link!');
+        showSnackbar(context, 'Check your email for a login link!', false);
 
         _emailController.clear();
       }
     } on AuthException catch (error) {
-      if (mounted) context.showSnackBar(error.message, isError: true);
+      if (mounted) showSnackbar(context, error.message, true);
     } catch (error) {
       if (mounted) {
-        context.showSnackBar('Unexpected error occurred', isError: true);
+        showSnackbar(context, 'Unexpected error occurred', true);
       }
     } finally {
       if (mounted) {
@@ -64,9 +65,9 @@ class _LoginPageState extends State<LoginPage> {
       },
       onError: (error) {
         if (error is AuthException) {
-          context.showSnackBar(error.message, isError: true);
+          showSnackbar(context, error.message, true);
         } else {
-          context.showSnackBar('Unexpected error occurred', isError: true);
+          showSnackbar(context, 'Unexpected error occurred', true);
         }
       },
     );

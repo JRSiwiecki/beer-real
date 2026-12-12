@@ -1,4 +1,5 @@
 import 'package:beer_real/features/login/ui/login_page.dart';
+import 'package:beer_real/shared/utils/snackbar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -33,10 +34,10 @@ class _AccountPageState extends State<AccountPage> {
       _websiteController.text = (data['website'] ?? '') as String;
       _avatarUrl = (data['avatar_url'] ?? '') as String;
     } on PostgrestException catch (error) {
-      if (mounted) context.showSnackBar(error.message, isError: true);
+      if (mounted) showSnackbar(context, error.message, true);
     } catch (error) {
       if (mounted) {
-        context.showSnackBar('Unexpected error occurred', isError: true);
+        showSnackbar(context, 'Unexpected error occurred', true);
       }
     } finally {
       if (mounted) {
@@ -63,12 +64,14 @@ class _AccountPageState extends State<AccountPage> {
     };
     try {
       await supabase.from('profiles').upsert(updates);
-      if (mounted) context.showSnackBar('Successfully updated profile!');
+      if (mounted) {
+        showSnackbar(context, 'Successfully updated profile!', false);
+      }
     } on PostgrestException catch (error) {
-      if (mounted) context.showSnackBar(error.message, isError: true);
+      if (mounted) showSnackbar(context, error.message, true);
     } catch (error) {
       if (mounted) {
-        context.showSnackBar('Unexpected error occurred', isError: true);
+        showSnackbar(context, 'Unexpected error occurred', true);
       }
     } finally {
       if (mounted) {
@@ -83,10 +86,10 @@ class _AccountPageState extends State<AccountPage> {
     try {
       await supabase.auth.signOut();
     } on AuthException catch (error) {
-      if (mounted) context.showSnackBar(error.message, isError: true);
+      if (mounted) showSnackbar(context, error.message, true);
     } catch (error) {
       if (mounted) {
-        context.showSnackBar('Unexpected error occurred', isError: true);
+        showSnackbar(context, 'Unexpected error occurred', true);
       }
     } finally {
       if (mounted) {
