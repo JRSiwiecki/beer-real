@@ -14,7 +14,7 @@ class DisplayPhotoScreen extends StatelessWidget {
       body: Image.file(File(photoPath)),
       floatingActionButton: FloatingActionButton(
         onPressed: null,
-        child: Icon(Icons.upload_file_outlined),
+        child: Icon(Icons.send_outlined),
       ),
     );
   }

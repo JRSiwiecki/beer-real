@@ -57,7 +57,7 @@ class _PhotoScreenState extends State<PhotoScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _onTakePhoto,
-        child: const Icon(Icons.camera_alt),
+        child: const Icon(Icons.camera_alt_outlined),
       ),
     );
   }
