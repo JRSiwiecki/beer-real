@@ -1,92 +1,46 @@
-import 'dart:io';
-
+import 'package:beer_real/ui/data/services/camera_service.dart';
 import 'package:camera/camera.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 
-class PhotoViewmodel extends StatefulWidget {
-  const PhotoViewmodel({super.key, required this.camera});
+class PhotoViewModel extends ChangeNotifier {
+  PhotoViewModel({required this._cameraService});
 
-  final CameraDescription camera;
+  final CameraService _cameraService;
 
-  @override
-  PhotoViewmodelState createState() => PhotoViewmodelState();
-}
+  CameraController? controller;
+  bool initializing = true;
+  String? error;
 
-class PhotoViewmodelState extends State<PhotoViewmodel> {
-  late CameraController _controller;
-  late Future<void> _initializeControllerFuture;
+  Future<void> initialize() async {
+    try {
+      final camera = await _cameraService.getBackCamera();
+      controller = CameraController(camera, ResolutionPreset.medium);
+      await controller!.initialize();
+    } catch (e) {
+      error = 'Could not start the camera';
+    } finally {
+      initializing = false;
+      notifyListeners(); // "state changed, rebuild anyone listening"
+    }
+  }
 
-  @override
-  void initState() {
-    super.initState();
-
-    _controller = CameraController(widget.camera, ResolutionPreset.medium);
-
-    _initializeControllerFuture = _controller.initialize();
+  /// Returns the photo's path, or null if it failed.
+  Future<String?> takePhoto() async {
+    final c = controller;
+    if (c == null || !c.value.isInitialized) return null;
+    try {
+      final photo = await c.takePicture();
+      return photo.path;
+    } catch (e) {
+      error = 'Could not take the photo';
+      notifyListeners();
+      return null;
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    controller?.dispose();
     super.dispose();
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Show us the beer!')),
-      body: FutureBuilder<void>(
-        future: _initializeControllerFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.done) {
-            return CameraPreview(_controller);
-          } else {
-            return const Center(child: CircularProgressIndicator());
-          }
-        },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          try {
-            await _initializeControllerFuture;
-
-            final photo = await _controller.takePicture();
-
-            if (!context.mounted) return;
-
-            await Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => DisplayPhotoScreen(photoPath: photo.path),
-              ),
-            );
-          } catch (e) {
-            print(e);
-          }
-        },
-        child: const Icon(Icons.camera_alt),
-      ),
-    );
-  }
-}
-
-class DisplayPhotoScreen extends StatelessWidget {
-  final String photoPath;
-
-  const DisplayPhotoScreen({super.key, required this.photoPath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('That\'s a nice beer!')),
-      body: Image.file(File(photoPath)),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _uploadPhoto(photoPath),
-        child: Icon(Icons.upload_file_outlined),
-      ),
-    );
-  }
-}
-
-Future<void> _uploadPhoto(String photoPath) async {
-  return;
 }
