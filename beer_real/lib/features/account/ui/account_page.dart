@@ -14,6 +14,8 @@ class _AccountPageState extends State<AccountPage> {
   final _usernameController = TextEditingController();
   final _websiteController = TextEditingController();
 
+  final supabase = Supabase.instance.client;
+
   String? _avatarUrl;
   var _loading = true;
 

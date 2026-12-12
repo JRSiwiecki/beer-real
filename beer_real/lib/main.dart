@@ -1,4 +1,4 @@
-import 'package:beer_real/features/home/ui/home_page.dart';
+import 'package:beer_real/features/login/ui/login_page.dart';
 import 'package:beer_real/shared/constants/supabase.dart' as supabaseConfig;
 
 import 'package:camera/camera.dart';
@@ -32,7 +32,7 @@ class BeerRealApp extends StatelessWidget {
     return MaterialApp(
       title: 'Beer Real',
       theme: ThemeData.dark(),
-      home: BeerRealHomePage(camera: camera),
+      home: LoginPage(),
     );
   }
 }

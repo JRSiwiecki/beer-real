@@ -19,17 +19,21 @@ class _LoginPageState extends State<LoginPage> {
   late final TextEditingController _emailController = TextEditingController();
   late final StreamSubscription<AuthState> _authStateSubscription;
 
+  final supabase = Supabase.instance.client;
+
   Future<void> _signIn() async {
     try {
       setState(() {
         _isLoading = true;
       });
+
       await supabase.auth.signInWithOtp(
         email: _emailController.text.trim(),
         emailRedirectTo: kIsWeb
             ? null
             : 'io.supabase.flutterquickstart://login-callback/',
       );
+
       if (mounted) {
         showSnackbar(context, 'Check your email for a login link!', false);
 
@@ -56,6 +60,7 @@ class _LoginPageState extends State<LoginPage> {
       (data) {
         if (_redirecting) return;
         final session = data.session;
+
         if (session != null) {
           _redirecting = true;
           Navigator.of(context).pushReplacement(
