@@ -1,6 +1,9 @@
 import 'package:beer_real/features/home/ui/home_page.dart';
+import 'package:beer_real/shared/constants/supabase.dart' as supabaseConfig;
+
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   // Ensure that plugin services are initialized so that `availableCameras()`
@@ -9,6 +12,11 @@ Future<void> main() async {
 
   // Obtain a list of the available cameras on the device.
   final cameras = await availableCameras();
+
+  await Supabase.initialize(
+    url: supabaseConfig.supabaseProjectUlr,
+    publishableKey: supabaseConfig.supabasePublishableKey,
+  );
 
   runApp(BeerRealApp(camera: cameras.first));
 }
