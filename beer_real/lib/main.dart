@@ -1,5 +1,5 @@
 import 'package:beer_real/features/login/ui/login_page.dart';
-import 'package:beer_real/shared/constants/supabase.dart' as supabase_config;
+import 'package:beer_real/config/supabase.dart' as supabase_config;
 
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
