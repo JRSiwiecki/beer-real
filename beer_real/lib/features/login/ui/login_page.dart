@@ -35,15 +35,15 @@ class _LoginPageState extends State<LoginPage> {
       );
 
       if (mounted) {
-        showSnackbar(context, 'Check your email for a login link!', false);
+        context.showSnackBar('Check your email for a login link!');
 
         _emailController.clear();
       }
     } on AuthException catch (error) {
-      if (mounted) showSnackbar(context, error.message, true);
+      if (mounted) context.showSnackBar(error.message, isError: true);
     } catch (error) {
       if (mounted) {
-        showSnackbar(context, 'Unexpected error occurred', true);
+        context.showSnackBar('Unexpected error occurred', isError: true);
       }
     } finally {
       if (mounted) {
@@ -70,9 +70,9 @@ class _LoginPageState extends State<LoginPage> {
       },
       onError: (error) {
         if (error is AuthException) {
-          showSnackbar(context, error.message, true);
+          context.showSnackBar(error.message, isError: true);
         } else {
-          showSnackbar(context, 'Unexpected error occurred', true);
+          context.showSnackBar('Unexpected error occurred', isError: true);
         }
       },
     );

@@ -36,10 +36,10 @@ class _AccountPageState extends State<AccountPage> {
       _websiteController.text = (data['website'] ?? '') as String;
       _avatarUrl = (data['avatar_url'] ?? '') as String;
     } on PostgrestException catch (error) {
-      if (mounted) showSnackbar(context, error.message, true);
+      if (mounted) context.showSnackBar(error.message, isError: true);
     } catch (error) {
       if (mounted) {
-        showSnackbar(context, 'Unexpected error occurred', true);
+        context.showSnackBar('Unexpected error occurred', isError: true);
       }
     } finally {
       if (mounted) {
@@ -67,13 +67,13 @@ class _AccountPageState extends State<AccountPage> {
     try {
       await supabase.from('profiles').upsert(updates);
       if (mounted) {
-        showSnackbar(context, 'Successfully updated profile!', false);
+        context.showSnackBar('Successfully updated profile!');
       }
     } on PostgrestException catch (error) {
-      if (mounted) showSnackbar(context, error.message, true);
+      if (mounted) context.showSnackBar(error.message, isError: true);
     } catch (error) {
       if (mounted) {
-        showSnackbar(context, 'Unexpected error occurred', true);
+        context.showSnackBar('Unexpected error occurred', isError: true);
       }
     } finally {
       if (mounted) {
@@ -88,10 +88,10 @@ class _AccountPageState extends State<AccountPage> {
     try {
       await supabase.auth.signOut();
     } on AuthException catch (error) {
-      if (mounted) showSnackbar(context, error.message, true);
+      if (mounted) context.showSnackBar(error.message, isError: true);
     } catch (error) {
       if (mounted) {
-        showSnackbar(context, 'Unexpected error occurred', true);
+        context.showSnackBar('Unexpected error occurred', isError: true);
       }
     } finally {
       if (mounted) {
