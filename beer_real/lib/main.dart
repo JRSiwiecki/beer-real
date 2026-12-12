@@ -1,4 +1,4 @@
-import 'package:beer_real/features/login/ui/login_page.dart';
+import 'package:beer_real/ui/core/account/widgets/login_page.dart';
 import 'package:beer_real/config/supabase.dart' as supabase_config;
 
 import 'package:camera/camera.dart';

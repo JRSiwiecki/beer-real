@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:beer_real/features/account/ui/account_page.dart';
+import 'package:beer_real/ui/core/account/widgets/account_page.dart';
 import 'package:beer_real/ui/snackbar.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';

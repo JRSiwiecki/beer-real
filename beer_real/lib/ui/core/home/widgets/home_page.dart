@@ -1,4 +1,4 @@
-import 'package:beer_real/features/photo/ui/photo_viewmodel.dart';
+import 'package:beer_real/ui/core/photo/viewmodel/photo_viewmodel.dart';
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
