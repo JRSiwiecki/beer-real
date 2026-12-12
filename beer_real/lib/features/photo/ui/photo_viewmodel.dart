@@ -79,6 +79,14 @@ class DisplayPhotoScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('That\'s a nice beer!')),
       body: Image.file(File(photoPath)),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _uploadPhoto(photoPath),
+        child: Icon(Icons.upload_file_outlined),
+      ),
     );
   }
+}
+
+Future<void> _uploadPhoto(String photoPath) async {
+  return;
 }

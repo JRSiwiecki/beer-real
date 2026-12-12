@@ -12,7 +12,7 @@ class BeerRealHomePage extends StatefulWidget {
 }
 
 class _BeerRealHomePageState extends State<BeerRealHomePage> {
-  late CameraDescription camera;
+  late final CameraDescription camera;
 
   @override
   Widget build(BuildContext context) {
