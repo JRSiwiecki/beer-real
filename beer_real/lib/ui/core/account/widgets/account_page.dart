@@ -1,26 +1,21 @@
-import 'package:beer_real/features/home/ui/home_page.dart';
-import 'package:beer_real/features/login/ui/login_page.dart';
-import 'package:beer_real/shared/utils/snackbar.dart';
-import 'package:camera/camera.dart';
+import 'package:beer_real/ui/core/home/widgets/home_page.dart';
+import 'package:beer_real/ui/core/account/widgets/login_page.dart';
+import 'package:beer_real/ui/core/ui/snackbar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AccountPage extends StatefulWidget {
-  const AccountPage({super.key, required this.camera});
-
-  final CameraDescription camera;
+  const AccountPage({super.key});
 
   @override
   State<AccountPage> createState() => _AccountPageState();
 }
 
 class _AccountPageState extends State<AccountPage> {
-  final _usernameController = TextEditingController();
-  final _websiteController = TextEditingController();
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _websiteController = TextEditingController();
 
-  final supabase = Supabase.instance.client;
-
-  late CameraDescription camera;
+  final SupabaseClient _supabase = Supabase.instance.client;
 
   String? _avatarUrl;
   var _loading = true;
@@ -32,8 +27,8 @@ class _AccountPageState extends State<AccountPage> {
     });
 
     try {
-      final userId = supabase.auth.currentSession!.user.id;
-      final data = await supabase
+      final userId = _supabase.auth.currentSession!.user.id;
+      final data = await _supabase
           .from('profiles')
           .select()
           .eq('id', userId)
@@ -63,7 +58,7 @@ class _AccountPageState extends State<AccountPage> {
     });
     final userName = _usernameController.text.trim();
     final website = _websiteController.text.trim();
-    final user = supabase.auth.currentUser;
+    final user = _supabase.auth.currentUser;
     final updates = {
       'id': user!.id,
       'username': userName,
@@ -71,7 +66,7 @@ class _AccountPageState extends State<AccountPage> {
       'updated_at': DateTime.now().toIso8601String(),
     };
     try {
-      await supabase.from('profiles').upsert(updates);
+      await _supabase.from('profiles').upsert(updates);
       if (mounted) {
         context.showSnackBar('Successfully updated profile!');
       }
@@ -92,7 +87,7 @@ class _AccountPageState extends State<AccountPage> {
 
   Future<void> _signOut() async {
     try {
-      await supabase.auth.signOut();
+      await _supabase.auth.signOut();
     } on AuthException catch (error) {
       if (mounted) context.showSnackBar(error.message, isError: true);
     } catch (error) {
@@ -101,9 +96,8 @@ class _AccountPageState extends State<AccountPage> {
       }
     } finally {
       if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => LoginPage(camera: camera)),
-        );
+        Navigator.of(context)
+            .pushReplacement(MaterialPageRoute(builder: (_) => LoginPage()));
       }
     }
   }
@@ -111,7 +105,6 @@ class _AccountPageState extends State<AccountPage> {
   @override
   void initState() {
     super.initState();
-    camera = widget.camera;
     _getProfile();
   }
 
@@ -140,7 +133,7 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: 18),
           ElevatedButton(
-            onPressed: () => context._goHome(camera),
+            onPressed: () => _goHome(context),
             child: Text('Home'),
           ),
           const SizedBox(height: 18),
@@ -156,10 +149,7 @@ class _AccountPageState extends State<AccountPage> {
   }
 }
 
-extension ContextExtension on BuildContext {
-  void _goHome(CameraDescription camera) {
-    Navigator.of(this).pushReplacement(
-      MaterialPageRoute(builder: (context) => BeerRealHomePage(camera: camera)),
-    );
-  }
+void _goHome(BuildContext context) {
+  Navigator.of(context)
+      .pushReplacement(MaterialPageRoute(builder: (_) => BeerRealHomePage()));
 }
