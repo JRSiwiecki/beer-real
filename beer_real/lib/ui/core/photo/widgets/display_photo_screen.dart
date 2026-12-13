@@ -1,9 +1,16 @@
 import 'dart:io';
 
+import 'package:beer_real/ui/core/photo/viewmodel/photo_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DisplayPhotoScreen extends StatelessWidget {
-  const DisplayPhotoScreen({super.key, required this.photoPath});
+  const DisplayPhotoScreen({
+    super.key,
+    required this.photoPath,
+    required this._viewModel,
+  });
+
+  final PhotoViewModel _viewModel;
 
   final String photoPath;
 
@@ -13,7 +20,7 @@ class DisplayPhotoScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('That\'s a nice beer')),
       body: Image.file(File(photoPath)),
       floatingActionButton: FloatingActionButton(
-        onPressed: null,
+        onPressed: () async => await _viewModel.uploadPhoto(File(photoPath)),
         child: Icon(Icons.send_outlined),
       ),
     );

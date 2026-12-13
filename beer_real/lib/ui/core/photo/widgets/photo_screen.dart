@@ -34,7 +34,8 @@ class _PhotoScreenState extends State<PhotoScreen> {
 
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => DisplayPhotoScreen(photoPath: path),
+        builder: (_) =>
+            DisplayPhotoScreen(photoPath: path, viewModel: _viewModel),
       ),
     );
   }

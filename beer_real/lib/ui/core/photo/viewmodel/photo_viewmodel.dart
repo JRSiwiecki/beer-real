@@ -44,8 +44,15 @@ class PhotoViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> uploadPhoto(File file, String userId) async {
+  Future<void> uploadPhoto(File file) async {
+    final user = _supabase.auth.currentUser;
+
+    if (user == null) {
+      return;
+    }
+
     final fileName = getRandomString(10);
+    final userId = user.id;
     final path = '$userId/$fileName';
 
     await _supabase.storage
