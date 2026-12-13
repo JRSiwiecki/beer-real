@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:beer_real/config/supabase.dart';
 import 'package:beer_real/ui/data/services/camera_service.dart';
+import 'package:beer_real/utils/file_compressor.dart';
 import 'package:beer_real/utils/rng.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
@@ -55,9 +56,15 @@ class PhotoViewModel extends ChangeNotifier {
     final userId = user.id;
     final path = '$userId/$fileName';
 
+    final compressedFile = await compressFile(file);
+
     await _supabase.storage
         .from(supabaseBeerPhotosBucketName)
-        .upload(path, file, fileOptions: const FileOptions(upsert: true));
+        .upload(
+          path,
+          compressedFile,
+          fileOptions: const FileOptions(upsert: true),
+        );
   }
 
   @override
